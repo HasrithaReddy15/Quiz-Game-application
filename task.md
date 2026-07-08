@@ -1,0 +1,24 @@
+# Task List - QuizVerse E-Learning Platform
+
+- [x] Create HTML structure (`index.html`)
+  - [x] Update header branding and sidebar nav items to 11 items (Dashboard to Logout)
+  - [x] Build sub-page templates within the main layout wrapper (Dashboard, Courses, Quiz, Leaderboard, History, Achievements, Certificates, Profile, Settings)
+  - [x] Implement layout for Statistics grids and welcome sections
+- [x] Implement CSS design system updates (`styles.css`)
+  - [x] Refine grid layout: persistent left sidebar, main content panel
+  - [x] Style course cards with progress lines, statistics blocks, tables, achievements badges, and certificates cards
+  - [x] Add style rules for quiz question elements (Single Choice, Multi-select, Fill in the blank, True/False, Match Items, Drag and Drop)
+  - [x] Apply page transition animations and hover indicators
+- [x] Build application routing & interactivity (`app.js`)
+  - [x] Define SPA router mapping sidebar clicks to active sub-page displays
+  - [x] Define the 12 course dataset with visual metadata
+  - [x] Implement dynamic page generators:
+    - [x] Courses Grid
+    - [x] Leaderboard ranks list
+    - [x] Quiz History logs
+    - [x] Achievements locks/unlocks
+    - [x] Certificates mock downloads
+    - [x] Profile and Settings save actions
+  - [x] Connect Course clicks to initiate Quiz flow (loading custom question objects per course type)
+  - [x] Integrate quiz elements interactive handlers: single, multiple, text-fill, true-false, match pairs, and drag-drop ordering
+- [x] Perform browser-based verification and generate visual walkthrough (`walkthrough.md`)

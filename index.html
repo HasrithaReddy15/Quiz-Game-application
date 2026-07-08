@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizVerse - Interactive E-Learning & Quiz Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Ambient Background Blur Blobs -->
+    <div class="bg-blob blob-purple"></div>
+    <div class="bg-blob blob-blue"></div>
+    <div class="bg-blob blob-teal"></div>
+
+    <!-- 1. Interactive Login/Register Screen (Hidden by default, displayed after logout) -->
+    <div class="login-wrapper" id="page-login" style="display: none;">
+        <div class="login-card">
+            <div class="login-header">
+                <svg class="login-logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#login-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="url(#login-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="url(#login-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="login-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#3B82F6" />
+                            <stop offset="0.5" stop-color="#8B5CF6" />
+                            <stop offset="1" stop-color="#10B981" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h2>Welcome to QuizVerse</h2>
+                <p>Manage your account, select modules, and test standard or practice assessment sandboxes.</p>
+            </div>
+
+            <!-- Registered User vs Register Option Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tab-btn-login">Registered User</button>
+                <button class="auth-tab-btn" id="tab-btn-register">Register</button>
+            </div>
+            
+            <!-- A. Registered User Login Form -->
+            <form class="login-form" id="form-auth-login">
+                <div class="form-group" style="margin-bottom: 18px;">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Type username..." required>
+                </div>
+                <div class="form-group" style="margin-bottom: 18px;">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Type password..." required>
+                </div>
+
+                <!-- Username and Password checkboxes row -->
+                <div class="checkbox-container-row">
+                    <label class="auth-checkbox-label">
+                        <input type="checkbox" id="chk-remember-uname" checked> Username
+                    </label>
+                    <label class="auth-checkbox-label">
+                        <input type="checkbox" id="chk-remember-pass" checked> Password
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; margin-top: 10px;">Login</button>
+            </form>
+
+            <!-- B. Register Form -->
+            <form class="login-form" id="form-auth-register" style="display: none;">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Type your name..." required>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="reg-username">Create Username</label>
+                    <input type="text" id="reg-username" placeholder="Create username..." required>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="reg-password">Create Password</label>
+                    <input type="password" id="reg-password" placeholder="Create password..." required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px;">Register</button>
+            </form>
+
+            <div class="login-footer">
+                <span>QuizVerse E-Learning Systems • College Portfolio Mock</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Main E-Learning Application Layout (Visible by default on launch) -->
+    <div class="app-layout" id="main-app-container">
+        <!-- Persistent Left Sidebar Navigation -->
+        <aside class="left-sidebar">
+            <div class="brand-logo">
+                <svg class="brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#brand-grad-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="url(#brand-grad-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="url(#brand-grad-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="brand-grad-2" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#3B82F6" />
+                            <stop offset="0.5" stop-color="#8B5CF6" />
+                            <stop offset="1" stop-color="#10B981" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="brand-text">Quiz<span class="gradient-accent">Verse</span></span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-page="dashboard">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="9"></rect>
+                        <rect x="14" y="3" width="7" height="5"></rect>
+                        <rect x="14" y="12" width="7" height="9"></rect>
+                        <rect x="3" y="16" width="7" height="5"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-page="courses">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span>Courses</span>
+                </a>
+                <a href="#" class="menu-item" data-page="practice">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                    </svg>
+                    <span>Practice Quiz</span>
+                </a>
+                <a href="#" class="menu-item" data-page="profile">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="menu-item" data-page="settings">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item logout-link" data-page="logout-prompt">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Right Side Panel Layout -->
+        <div class="app-body">
+            <!-- Global Top Navigation Bar -->
+            <header class="global-header">
+                <div class="header-left">
+                    <h1 id="page-current-title">Dashboard Overview</h1>
+                    <p id="page-current-subtitle" class="header-subtitle">Welcome back, Hasritha! Here's your learning progress.</p>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Modern Search Bar Mockup -->
+                    <div class="search-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" placeholder="Search courses, concepts, profile..." id="global-search">
+                    </div>
+
+                    <!-- Profile Avatar Pill -->
+                    <div class="user-profile-widget" id="user-widget-btn">
+                        <div class="user-avatar">
+                            <div class="avatar-text" id="header-avatar-fallback">HR</div>
+                        </div>
+                        <div class="user-meta">
+                            <span class="user-name" id="header-user-name">Hasritha Reddy</span>
+                            <span class="user-role">Student Account</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Multi-Page View Container -->
+            <main class="page-viewport-container">
+
+                <!-- 1. Dashboard Home Page View -->
+                <section class="page-view active" id="page-dashboard">
+                    <!-- Interactive Welcome Hero Banner Card -->
+                    <div class="dashboard-hero-card">
+                        <div class="hero-text-content">
+                            <h2 id="hero-welcome-title">Expand Your Mind with QuizVerse</h2>
+                            <p>Challenge yourself in technology and science, test your knowledge sandbox, and earn XP points. Track your academic profile in real time!</p>
+                            <div class="hero-actions">
+                                <button class="btn-primary" onclick="window.router('courses')">Explore Courses</button>
+                                <button class="btn-secondary-glass" onclick="window.router('profile')">My Profile</button>
+                            </div>
+                        </div>
+                        <div class="hero-flat-illustration">
+                            <!-- Graduation / Study Trophy Illustration SVG -->
+                            <svg class="illustration-svg" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="50" y="40" width="100" height="70" rx="10" fill="url(#hero-rect-grad)" opacity="0.95"/>
+                                <path d="M40 75h120M100 10v130M30 45l140 60" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+                                <circle cx="100" cy="75" r="30" fill="white" opacity="0.15" />
+                                <polygon points="100,55 110,75 90,75" fill="#FFE082" />
+                                <circle cx="100" cy="80" r="12" fill="#FFC107" />
+                                <path d="M93 90h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" fill="#E0F2FE" />
+                                <defs>
+                                    <linearGradient id="hero-rect-grad" x1="50" y1="40" x2="150" y2="110">
+                                        <stop stop-color="#8B5CF6"/>
+                                        <stop offset="1" stop-color="#3B82F6"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards Grid (3 items) -->
+                    <div class="stats-cards-grid-pruned">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <span class="stat-title">Courses Enrolled</span>
+                                <div class="stat-icon-wrapper text-blue">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                </div>
+                            </div>
+                            <h3 class="stat-number">4 / 12</h3>
+                            <div class="stat-footer-text">
+                                <span class="trend-indicator up">↑ 25%</span> completed this week
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <span class="stat-title">Quizzes Completed</span>
+                                <div class="stat-icon-wrapper text-purple">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                            </div>
+                            <h3 class="stat-number" id="dash-completed-count">18</h3>
+                            <div class="stat-footer-text">
+                                <span class="trend-indicator up">↑ 3</span> completed yesterday
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <span class="stat-title">Total XP Score</span>
+                                <div class="stat-icon-wrapper text-teal">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </div>
+                            </div>
+                            <h3 class="stat-number" id="dash-xp-score">4,750</h3>
+                            <div class="stat-footer-text">
+                                <span class="trend-indicator up">+$450 XP</span> today's earnings
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Courses Panel -->
+                    <div class="dashboard-section-wrapper">
+                        <div class="section-heading-row">
+                            <h3>Featured Courses</h3>
+                            <a href="#" class="view-all-link" onclick="window.router('courses')">View All Courses →</a>
+                        </div>
+                        <div class="courses-grid" id="dashboard-courses-grid">
+                            <!-- Renders Course Cards dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 2. Full Courses Page View -->
+                <section class="page-view" id="page-courses">
+                    <div class="courses-page-header">
+                        <div class="search-filters-row">
+                            <div class="filter-pill active">All Topics</div>
+                            <div class="filter-pill">Programming</div>
+                            <div class="filter-pill">Algorithms</div>
+                            <div class="filter-pill">Core CS</div>
+                            <div class="filter-pill">Advanced Tech</div>
+                        </div>
+                    </div>
+                    
+                    <div class="courses-grid" id="full-courses-grid">
+                        <!-- Renders all 12 Course Cards dynamically -->
+                    </div>
+                </section>
+
+
+                <!-- 3. Quiz Canvas Page View -->
+                <section class="page-view" id="page-quiz">
+                    <div class="quiz-interface-wrapper">
+                        <!-- Left Main Quiz Card -->
+                        <div class="quiz-content-panel">
+                            <!-- Progress row -->
+                            <div class="quiz-tracker-header">
+                                <div class="tracker-progress">
+                                    <span>Progress: <strong id="quiz-question-num">Question 1 of 5</strong></span>
+                                    <div class="tracker-bar">
+                                        <div class="tracker-bar-fill" id="quiz-progress-bar" style="width: 20%;"></div>
+                                    </div>
+                                </div>
+                                <div class="tracker-score-pill">
+                                    <span id="quiz-score-xp">Score: +0 XP</span>
+                                </div>
+                            </div>
+
+                            <!-- Real Quiz Card -->
+                            <div class="active-quiz-card">
+                                <div class="quiz-badges-row">
+                                    <span class="badge category-badge" id="quiz-subject-badge">Python Programming</span>
+                                    <span class="badge difficulty-badge" id="quiz-level-badge">Intermediate</span>
+                                    <span class="badge" id="quiz-mode-badge" style="background-color:rgba(59,130,246,0.08); color:var(--color-blue);">Standard Mode</span>
+                                </div>
+                                <h2 class="active-question-title" id="quiz-question-title">Which of the following describes a list in Python?</h2>
+                                
+                                <div class="quiz-options-container" id="quiz-options-grid">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Buttons controls -->
+                            <div class="quiz-navigation-footer">
+                                <button class="btn-nav" id="quiz-prev-btn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                    Previous
+                                </button>
+                                <div class="middle-buttons">
+                                    <!-- Space reserved -->
+                                </div>
+                                <div class="right-buttons">
+                                    <button class="btn-nav" id="quiz-next-btn">
+                                        Next
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                    </button>
+                                    <button class="btn-primary btn-submit-answer" id="quiz-submit-btn">Submit Answer</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Info Sidebar inside quiz -->
+                        <aside class="quiz-info-sidebar" id="quiz-sidebar-widget">
+                            <!-- Countdown Circular Card -->
+                            <div class="quiz-timer-widget" id="quiz-timer-container">
+                                <h3>Time Remaining</h3>
+                                <div class="circular-timer-visual">
+                                    <svg class="circular-timer-svg" width="120" height="120" viewBox="0 0 120 120">
+                                        <circle class="c-timer-track" cx="60" cy="60" r="50" stroke-width="6"></circle>
+                                        <circle class="c-timer-fill" id="quiz-timer-ring" cx="60" cy="60" r="50" stroke-width="6" stroke-dasharray="314.15" stroke-dashoffset="0"></circle>
+                                    </svg>
+                                    <div class="circular-timer-text" id="quiz-timer-seconds">30</div>
+                                </div>
+                            </div>
+
+                            <!-- Course info card -->
+                            <div class="quiz-info-meta-card">
+                                <h4 id="quiz-meta-card-title">Quiz Instructions</h4>
+                                <ul id="quiz-meta-card-list">
+                                    <li>Provide an answer before submitting.</li>
+                                    <li>The clock resets at 30 seconds for each question.</li>
+                                </ul>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+
+                <!-- 4. Profile Page View -->
+                <section class="page-view" id="page-profile">
+                    <div class="profile-layout-container">
+                        <!-- Left profile info block -->
+                        <div class="profile-info-column">
+                            <div class="profile-main-card">
+                                <div class="profile-avatar-large" id="profile-avatar-fallback">HR</div>
+                                <h3 class="profile-name" id="profile-user-name">Hasritha Reddy Midde</h3>
+                                <p class="profile-email" id="profile-user-email">hasritha.reddy@college.edu</p>
+                                <span class="profile-badge-grade">Undergraduate Student</span>
+                                <button class="btn-primary" style="margin-top: 20px; width: 100%;" onclick="window.router('settings')">Edit Settings</button>
+                            </div>
+                        </div>
+
+                        <!-- Right profile detail grid -->
+                        <div class="profile-details-column">
+                            <div class="profile-stats-subgrid">
+                                <div class="profile-stat-box">
+                                    <h4>Account Created</h4>
+                                    <p>October 2025</p>
+                                </div>
+                                <div class="profile-stat-box">
+                                    <h4>Major Domain</h4>
+                                    <p>Computer Science</p>
+                                </div>
+                                <div class="profile-stat-box" style="grid-column: span 2;">
+                                    <h4>Platform Rank</h4>
+                                    <p>Active Student Member</p>
+                                </div>
+                            </div>
+
+                            <div class="profile-recent-activity-card">
+                                <h3>Recent Activity Log</h3>
+                                <ul class="activity-timeline">
+                                    <li>
+                                        <span class="activity-dot dot-blue"></span>
+                                        <div class="activity-text">
+                                            <strong>Enrolled in Cloud Computing</strong>
+                                            <span class="activity-time">2 hours ago</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="activity-dot dot-purple"></span>
+                                        <div class="activity-text">
+                                            <strong>Completed Python Variables Quiz</strong>
+                                            <span class="activity-time">Yesterday at 15:40</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 5. Settings Page View -->
+                <section class="page-view" id="page-settings">
+                    <div class="settings-layout">
+                        <!-- Sidebar tabs inside settings page -->
+                        <div class="settings-nav-sidebar" id="settings-tab-list">
+                            <button class="settings-tab-btn active" data-sect="account">Account Settings</button>
+                            <button class="settings-tab-btn" data-sect="notifications">Notifications Options</button>
+                            <button class="settings-tab-btn" data-sect="security">Security & Privacy</button>
+                        </div>
+
+                        <!-- Settings content blocks -->
+                        <div class="settings-content-card">
+                            
+                            <!-- Sub-Section 1: Account (Visible by default) -->
+                            <div class="settings-section-block" id="settings-sect-account">
+                                <h3>General Account Profile</h3>
+                                <form class="settings-form" onsubmit="event.preventDefault();">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="set-username">Student Display Name</label>
+                                            <input type="text" id="set-username" value="Hasritha Reddy">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="set-email">Email Address</label>
+                                            <input type="email" id="set-email" value="hasritha.reddy@college.edu">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="set-language">Default Language</label>
+                                            <select id="set-language">
+                                                <option value="en">English (US)</option>
+                                                <option value="es">Español</option>
+                                                <option value="fr">Français</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="set-theme">Visual Theme Mode</label>
+                                            <select id="set-theme">
+                                                <option value="light">Light Glassmorphic (Default)</option>
+                                                <option value="dark">Dark Theme (Preview)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary settings-save-btn" type="button">Save Account Changes</button>
+                                </form>
+                            </div>
+
+                            <!-- Sub-Section 2: Notifications (Hidden by default) -->
+                            <div class="settings-section-block" id="settings-sect-notifications" style="display: none;">
+                                <h3>Email & Platform Notifications</h3>
+                                <form class="settings-form" onsubmit="event.preventDefault();">
+                                    <div class="form-toggles" style="border: none; padding: 0; margin-bottom: 24px;">
+                                        <div class="toggle-group">
+                                            <label class="switch">
+                                                <input type="checkbox" checked id="set-email-notif">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <span class="toggle-label">Receive email alerts for updates</span>
+                                        </div>
+                                        <div class="toggle-group">
+                                            <label class="switch">
+                                                <input type="checkbox" checked id="set-leaderboard-notif">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <span class="toggle-label">Share profile updates on platform directories</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary settings-save-btn" type="button">Save Notification Settings</button>
+                                </form>
+                            </div>
+
+                            <!-- Sub-Section 3: Security (Hidden by default) -->
+                            <div class="settings-section-block" id="settings-sect-security" style="display: none;">
+                                <h3>Platform Security & Password</h3>
+                                <form class="settings-form" onsubmit="event.preventDefault();">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="set-curr-pass">Current Password</label>
+                                            <input type="password" id="set-curr-pass" placeholder="••••••••">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="set-new-pass">New Password</label>
+                                            <input type="password" id="set-new-pass" placeholder="Enter new password...">
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary settings-save-btn" type="button">Update Security Password</button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 6. Practice Quiz View -->
+                <section class="page-view" id="page-practice">
+                    <div class="certificates-info-row">
+                        <h3>Practice Quiz Center</h3>
+                        <p>Practice quizzes do not have timer countdown pressure and reveal the correct answers immediately upon submitting. Improve your skills at your own pace!</p>
+                    </div>
+                    <div class="courses-grid" id="practice-courses-grid">
+                        <!-- Populated dynamically with practice continue links -->
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- 3. Logout Modal Overlay (Hidden by default) -->
+    <div class="modal-overlay" id="logout-modal" style="display: none;">
+        <div class="modal-card">
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to log out of your student account on QuizVerse?</p>
+            <div class="modal-buttons">
+                <button class="btn-secondary" id="logout-cancel-btn">Cancel</button>
+                <button class="btn-primary" id="logout-confirm-btn" style="background:var(--color-red); color:white; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2);">Yes, Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Notification Toast -->
+    <div class="notification-toast" id="toast">
+        <div class="toast-icon" id="toast-icon">✓</div>
+        <div class="toast-content">
+            <h5 id="toast-title">Success toast</h5>
+            <p id="toast-message">Points added, dashboard metrics modified.</p>
+        </div>
+    </div>
+
+    <script src="app.js?v=1.2"></script>
+</body>
+</html>
